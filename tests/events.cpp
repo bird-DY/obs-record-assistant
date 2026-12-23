@@ -48,6 +48,8 @@ int main()
         callback(OBS_FRONTEND_EVENT_RECORDING_STOPPED, context);
         callback(OBS_FRONTEND_EVENT_RECORDING_STOPPED, context);
     }
+    callback(OBS_FRONTEND_EVENT_EXIT, context);
+    check(!callback);
     obs_module_unload();
     check(!callback);
     check(messages == std::vector<std::string>{
@@ -57,4 +59,8 @@ int main()
         "[obs-record-assistant] recording started",
         "[obs-record-assistant] recording stopped",
         "[obs-record-assistant] unloaded"});
+    // Also cover a module unloaded without a frontend exit event.
+    check(obs_module_load() && callback);
+    obs_module_unload();
+    check(!callback);
 }
