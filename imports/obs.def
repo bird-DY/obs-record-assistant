@@ -1,0 +1,3 @@
+LIBRARY obs.dll
+EXPORTS
+  blog
